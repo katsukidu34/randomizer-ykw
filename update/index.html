@@ -305,33 +305,9 @@ let SET=loadSet(); if(!SET.folders) SET.folders={};
 const BANNER={ywb:'BLASTERS',ywb2:'LAPIN LUNAIRE',yw3:'3',yw2:'2',yw1:'1'};
 const THUMB={ywb:'YO-KAI<br>BLASTERS',ywb2:'LAPIN<br>LUNAIRE',yw3:'YO-KAI<br>WATCH 3',yw2:'YO-KAI<br>WATCH 2',yw1:'YO-KAI<br>WATCH 1'};
 const FILENAME={ywb:'yw_a.fa',ywb2:'yw_a.fa',yw3:'yw_a.fa',yw2:'yw2_a.fa',yw1:'yw1_a.fa'};
-const UIVER='v28';
+const UIVER='v1.0';
 const CHANGELOG=[
-  {v:'v28',t:'23 déc.',n:['⚡ Mise à jour AUTOMATIQUE : l\'appli se met à jour toute seule au lancement (plus besoin du bouton)','Via GitHub — tout le monde reçoit les nouveautés sans rien faire']},
-  {v:'v27',t:'23 déc.',n:['Descriptions ajoutées sous chaque catégorie','« Crank-a-kai » renommé « Bingo-Kai » (même machine, nom unifié)','Sécurité anti-softlock : un boss ne peut plus devenir injouable (stats plafonnées)','Bouton « Copier » sur les dossiers Jeu et Mods']},
-  {v:'v26',t:'23 déc.',n:['Fusion AUTOMATIQUE pour Blasters : base + Lapin Lunaire fusionnés tout seuls avant de randomiser (noms inclus)','Plus besoin de cliquer « Préparer »','Fusion mise en cache (pas refaite à chaque fois)']},
-  {v:'v25',t:'23 déc.',n:['Correction : plus de plantage si le fichier de langue est incomplet (chara_text manquant)','La randomisation continue même sans les noms']},
-  {v:'v24',t:'23 déc.',n:['Nouveau logo (celui du randomizer original) dans la barre, la colonne et l\'accueil','Icône de l\'exe mise à jour']},
-  {v:'v23',t:'23 déc.',n:['Icônes dossier devant Jeu / Mods + globe devant Langue','Rappel : « Tout en aléatoire » = tout cocher, « Tout inchangé » = tout décocher']},
-  {v:'v22',t:'23 déc.',n:['Nouveau design pro : anthracite, plat, violet seulement sur l\'action principale','Bannière de marque + carte Jeu avec bouton Lancer','Badge « détecté » uniquement sur le jeu réellement trouvé']},
-  {v:'v21',t:'23 déc.',n:['Choix du jeu déplacé dans la colonne de gauche (YW1 / 2 / 3 / Blasters)','Le jeu dumpé est marqué « détecté » et surligné en permanence','Détection auto + dossiers + options : inchangés']},
-  {v:'v20',t:'23 déc.',n:['Sécurité : confirmation du jeu avant de randomiser (ex : « Yo-kai Watch 2 → yw2_a.fa, c\'est bien ce jeu ? »)','Fini le risque de randomiser le mauvais jeu sans le voir']},
-  {v:'v19',t:'23 déc.',n:['Niveau ennemis : 0 = niveau conseillé (avant 100 = DOUBLÉ, d\'où les one-shot)','Le négatif baisse vraiment le niveau (ex : -25 sur une mission 80 → ennemis 60)','Défaut passé à 0 : fini les sauvages qui te one-shot']},
-  {v:'v18',t:'23 déc.',n:['Récompenses de mission enfin randomisées (même celles à 1 seul lot)','Shop : les cases vides sont remplies','Option « Équilibrer les boss » retirée']},
-  {v:'v16',t:'23 déc.',n:['Universel : détecte automatiquement YW1/2/3 et Blasters','Mises à jour par petits fichiers (install du gros exe une seule fois)','Sécurité si aucune option choisie']},
-  {v:'v14',t:'23 déc.',n:['Récompenses de mission : randomisation via la table de prix partagée','Sortie nettoyée (juste yw_a.fa)','Écran d accueil plus clair']},
-  {v:'v13',t:'23 déc.',n:['Écran de premier lancement : préparation auto du jeu (Blasters + Lapin Lunaire) avec suivi par étapes','« Lapin Lunaire » ne plante plus (chargé comme Blasters)']},
-  {v:'v11',t:'23 déc.',n:['Option « Lapin Lunaire » retirée (elle plantait : c\'était pour Blasters 2). Le Lapin Lunaire se fait via « Yo-kai Watch Blasters »']},
-  {v:'v10',t:'23 déc.',n:['Réglage « Puissance des boss » : les boss étaient doublés (×2) et intouchables — maintenant à 0% par défaut (force normale), réglable','Moteur : fusion d\'archives base + MAJ (pour Lapin Lunaire)']},
-  {v:'v9',t:'23 déc.',n:['Nouveau look : menu à gauche + thème violet','Dossiers détectés automatiquement — fini de les choisir à la main']},
-  {v:'v8',t:'23 déc.',n:['Support de Blasters : Lapin Lunaire (Moon Rabbit Crew)']},
-  {v:'v7',t:'23 déc.',n:['Bouton « Wiki » — tous les Yo-kai avec stats, attributs, attaques, drops']},
-  {v:'v6',t:'23 déc.',n:['Boutique refaite : objets pris au hasard dans tout le jeu']},
-  {v:'v5',t:'23 déc.',n:['Bingo-Kai randomisé','Récompenses de mission randomisées']},
-  {v:'v4',t:'23 déc.',n:['Version affichée','Patchnote','Dossiers mémorisés par jeu','Scanner complet du jeu']},
-  {v:'v3',t:'22 déc.',n:['Interface française à onglets (Inchangé / Aléatoire / Échanger)','Style sobre']},
-  {v:'v2',t:'22 déc.',n:['Support YKW 1 / 2 / 3','Bouton « Mettre à jour »']},
-  {v:'v1',t:'22 déc.',n:['Appli autonome : Yo-kai, stats, attaques, fusions, boutique, rencontres, boss']}
+  {v:'v1.0',t:'déc. 2026',n:['Randomizer pour Yo-kai Watch 1, 2, 3 et Blasters','Détection automatique du jeu (dossiers trouvés tout seuls)','Mise à jour automatique de l\'appli','Sécurité anti-softlock : les boss restent battables','Descriptions sur chaque option + bouton Copier des dossiers']}
 ];
 
 const MODES={
