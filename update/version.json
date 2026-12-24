@@ -1,5 +1,5 @@
 {
-  "version": 2,
-  "label": "v1.0.0",
-  "notes": "v1.0.0 : code protege, verification des mises a jour, notifications pro"
+  "version": 3,
+  "label": "v1.0.1",
+  "notes": "Equilibrage Blasters : ennemis au niveau de leur zone (fini les one-shot)"
 }
