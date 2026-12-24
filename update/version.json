@@ -1,5 +1,5 @@
 {
-  "version": 9,
-  "label": "v1.0.7",
-  "notes": "Nettoyage : plus de fichier technique genere dans le dossier du mod"
+  "version": 10,
+  "label": "v1.0.8",
+  "notes": "Tuto integre + bouton Aide ; recherche amelioree (toutes regions)"
 }
