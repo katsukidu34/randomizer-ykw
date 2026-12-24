@@ -1,5 +1,5 @@
 {
-  "version": 10,
-  "label": "v1.0.8",
-  "notes": "Tuto integre + bouton Aide ; recherche amelioree (toutes regions)"
+  "version": 11,
+  "label": "v1.0.9",
+  "notes": "Correction du bouton Suivant du tuto"
 }
