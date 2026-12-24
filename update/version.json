@@ -1,5 +1,5 @@
 {
-  "version": 4,
-  "label": "v1.0.2",
-  "notes": "Mini-boss Blasters : niveaux plafonnes a leur zone (fini le one-shot)"
+  "version": 5,
+  "label": "v1.0.3",
+  "notes": "Boss de mission Blasters : puissance adoucie automatiquement (plus de one-shot)"
 }
