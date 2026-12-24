@@ -1,5 +1,5 @@
 {
-  "version": 8,
-  "label": "v1.0.6",
-  "notes": "Blasters : chaque remplacant ramene a la puissance de la mission (plus de one-shot)"
+  "version": 9,
+  "label": "v1.0.7",
+  "notes": "Nettoyage : plus de fichier technique genere dans le dossier du mod"
 }
