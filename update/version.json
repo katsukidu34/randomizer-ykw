@@ -1,5 +1,5 @@
 {
-  "version": 3,
-  "label": "v1.0.1",
-  "notes": "Equilibrage Blasters : ennemis au niveau de leur zone (fini les one-shot)"
+  "version": 4,
+  "label": "v1.0.2",
+  "notes": "Mini-boss Blasters : niveaux plafonnes a leur zone (fini le one-shot)"
 }
