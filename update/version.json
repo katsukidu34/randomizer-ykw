@@ -1,5 +1,5 @@
 {
-  "version": 22,
-  "label": "v1.0.2",
-  "notes": "Ecran d'accueil (choix du jeu), reglages, boutons dossiers, reduction des gros Yo-kai, objets cles proteges"
+  "version": 23,
+  "label": "v1.0.3",
+  "notes": "Correctif : les objets requis par les missions ne sont plus randomises (plus de softlock)"
 }
