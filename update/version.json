@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 17,
   "label": "v1.0.0",
-  "notes": "Correction softlock Blasters : boss de mission (Gargaros) non randomises"
+  "notes": "Stats aleatoires equilibrees (fini les Yo-kai injouables)"
 }
