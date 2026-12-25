@@ -1,5 +1,5 @@
 {
-  "version": 19,
-  "label": "v1.0.0",
-  "notes": "Tous les boss restent touchables (jamais randomises)"
+  "version": 20,
+  "label": "v1.0.1",
+  "notes": "Boss touchables, stats equilibrees, amitie reparee"
 }
