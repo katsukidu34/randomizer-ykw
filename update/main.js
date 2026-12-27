@@ -14,7 +14,7 @@ const { spawn } = require('child_process');
 const os = require('os');
 
 // ---- Mise a jour automatique via GitHub ----
-const BUNDLED_VERSION = 30; // version embarquee dans cet exe
+const BUNDLED_VERSION = 31; // version embarquee dans cet exe
 const UPDATE_BASE = 'https://raw.githubusercontent.com/katsukidu34/randomizer-ykw/main/update/';
 
 // Evite l'ecran gris sur certaines config graphiques Windows
@@ -430,6 +430,32 @@ ipcMain.handle('randomize', async (e, cfg) => {
   // Fusion automatique pour Blasters (base + Lapin Lunaire) avant de randomiser
   let effInput = cfg.input;
   if (cfg.game === 'ywb' && effInput) { try { effInput = await ensureFused(effInput); } catch (e) {} }
+  // Re-randomiser depuis une version deja randomisee (page Nouveautes) :
+  //  - un dossier mods randomise ne contient que yw_a.fa (pas les fichiers de langue ywb_lg_*.fa, qui ont les noms)
+  //  - l'entree et la sortie peuvent etre le meme dossier
+  // On prepare un dossier temporaire : yw_a.fa de l'entree + fichiers de langue repris du dump de base.
+  try {
+    const sameInOut = effInput && cfg.outputFolder && path.resolve(effInput) === path.resolve(cfg.outputFolder);
+    let hasLang = false; try { hasLang = fs.readdirSync(effInput).some(f => /_lg_.*\.fa$/i.test(f)); } catch (e) {}
+    const needTemp = effInput && (sameInOut || (cfg.game === 'ywb' && !hasLang));
+    if (needTemp) {
+      const tmp = path.join(app.getPath('userData'), 'nouv_src');
+      try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
+      fs.mkdirSync(tmp, { recursive: true });
+      // 1) les .fa de l'entree (dont le yw_a.fa deja randomise)
+      for (const f of fs.readdirSync(effInput)) { if (/\.fa$/i.test(f)) { try { fs.copyFileSync(path.join(effInput, f), path.join(tmp, f)); } catch (e) {} } }
+      // 2) fichiers de langue manquants -> depuis le dump de base
+      if (cfg.game === 'ywb' && !fs.readdirSync(tmp).some(f => /_lg_.*\.fa$/i.test(f))) {
+        const appData = app.getPath('appData'); const emus = ['AzaharPlus', 'Azahar', 'citra-emu'];
+        let title = ''; try { title = path.basename(path.dirname(effInput)); } catch (e) {}
+        let langSrc = null;
+        for (const em of emus) { const d = path.join(appData, em, 'dump', 'romfs', title); try { if (fs.existsSync(d) && fs.readdirSync(d).some(f => /_lg_.*\.fa$/i.test(f))) { langSrc = d; break; } } catch (e) {} }
+        if (!langSrc) { for (const em of emus) { const root = path.join(appData, em, 'dump', 'romfs'); try { for (const sub of fs.readdirSync(root)) { const d = path.join(root, sub); if (fs.existsSync(path.join(d, 'yw_a.fa')) && fs.readdirSync(d).some(f => /_lg_.*\.fa$/i.test(f))) { langSrc = d; break; } } } catch (e) {} if (langSrc) break; } }
+        if (langSrc) { for (const f of fs.readdirSync(langSrc)) { if (/_lg_.*\.fa$/i.test(f)) { try { fs.copyFileSync(path.join(langSrc, f), path.join(tmp, f)); } catch (e) {} } } }
+      }
+      effInput = tmp;
+    }
+  } catch (e) {}
   return new Promise((resolve) => {
     try {
       const input = effInput;
