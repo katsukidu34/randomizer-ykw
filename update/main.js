@@ -295,18 +295,12 @@ ipcMain.handle('detect-folders', async (e, game) => {
     if (res.input) break;
   }
   // --- Dossier mods (sortie) : meme ID de titre, sous un emulateur existant ---
-  // On PRIORISE le dossier qui contient DEJA un yw_a.fa (= la version deja randomisee du joueur),
-  // pour ne jamais retomber sur un dossier mods vide (ex: Azahar vide alors que le jeu est dans AzaharPlus).
   if (res.title) {
-    let best = null, fallback = null;
     for (const emu of emus) {
-      const romfs = path.join(appData, emu, 'load', 'mods', res.title, 'romfs');
-      try {
-        if (fs.existsSync(path.join(romfs, fa))) { best = romfs; break; }
-        if (!fallback && fs.existsSync(path.join(appData, emu, 'load', 'mods'))) fallback = romfs;
-      } catch (e4) {}
+      const mr = path.join(appData, emu, 'load', 'mods');
+      try { if (fs.existsSync(mr)) { res.output = path.join(mr, res.title, 'romfs'); break; } } catch (e4) {}
     }
-    res.output = best || fallback || path.join(appData, 'AzaharPlus', 'load', 'mods', res.title, 'romfs');
+    if (!res.output) res.output = path.join(appData, 'Azahar', 'load', 'mods', res.title, 'romfs');
   }
   return res;
 });
